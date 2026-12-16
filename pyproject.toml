@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "facial-geometry-math"
+version = "1.0.0"
+description = "Zero-dependency MediaPipe 478-landmark 3D facial anthropometry formulas: head-roll normalization, canthal tilt, 1.618 golden ratio harmony, facial thirds, FWHR, and face shape classification."
+readme = "README_PYPI.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Ge Shuang", email = "support@facescanlab.com" }
+]
+keywords = ["mediapipe", "face-mesh", "facial-landmarks", "anthropometry", "canthal-tilt", "golden-ratio", "face-shape", "fwhr", "computer-vision", "webassembly"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+  "Topic :: Scientific/Engineering :: Mathematics"
+]
+
+[project.urls]
+Homepage = "https://facescanlab.com/"
+Documentation = "https://facescanlab-478-landmark-formulas.readthedocs.io/en/latest/"
+Repository = "https://github.com/ShuanggeAI/facescanlab-478-landmark-formulas"
+"Canthal Tilt Demo" = "https://facescanlab.com/tools/canthal-tilt"
+"Golden Ratio Calculator" = "https://facescanlab.com/tools/golden-ratio"
+
+[tool.setuptools.packages.find]
+include = ["facial_geometry_math*"]
