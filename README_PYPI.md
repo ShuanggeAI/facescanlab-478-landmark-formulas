@@ -2,7 +2,7 @@
 
 Zero-dependency Python geometric formulas for **Google MediaPipe 478-point 3D Face Mesh** landmarks—built for privacy-first facial anthropometry and computer-vision proportion benchmarks.
 
-Maintained by [FaceScan Lab](https://facescanlab.com/).
+Maintained by [FaceScan Lab](https://facescanlab.com) — 100% browser-local facial anthropometry
 
 ## Installation
 
@@ -33,12 +33,12 @@ shape = classify_face_shape(185, 132, 140, 112)
 
 ## Live On-Device Browser Tools (Zero Photo Uploads)
 
-Run these exact 478-landmark formulas 100% locally inside browser WebAssembly on [FaceScan Lab](https://facescanlab.com/):
+Run these exact 478-landmark formulas 100% locally inside browser WebAssembly on [FaceScan Lab](https://facescanlab.com) — try the interactive tools below
 
 - [Canthal Tilt Test](https://facescanlab.com/tools/canthal-tilt)
 - [Golden Ratio (1.618) Face Calculator](https://facescanlab.com/tools/golden-ratio)
 - [AI Face Shape Detector](https://facescanlab.com/tools/face-shape)
-- [Facial Symmetry Analyzer](https://facescanlab.com/tools/facial-symmetry)
+- [Facial Symmetry Test](https://facescanlab.com/tools/symmetry)
 - [Age Calculator by Photo](https://facescanlab.com/tools/age-calculator)
 
 ## Documentation & Source
