@@ -1,6 +1,6 @@
 """Zero-dependency geometric formulas for MediaPipe 478-point 3D Face Mesh landmarks.
 
-MIT License — maintained by FaceScan Lab (https://facescanlab.com/).
+MIT License — maintained by FaceScan Lab — https://facescanlab.com
 """
 
 from __future__ import annotations
