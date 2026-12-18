@@ -1,0 +1,33 @@
+name: Go Test & Publish JSR
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_jsr:
+        description: "Run npx jsr publish via OIDC"
+        required: false
+        default: "false"
+
+jobs:
+  test-go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: go test -v ./...
+
+  publish-jsr:
+    needs: test-go
+    if: ${{ inputs.publish_jsr == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npx jsr publish --allow-slow-types
