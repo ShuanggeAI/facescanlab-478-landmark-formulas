@@ -1,0 +1,9 @@
+{
+  "name": "@facescanlab/facial-geometry-math",
+  "version": "1.0.0",
+  "license": "MIT",
+  "exports": "./mod.ts",
+  "publish": {
+    "include": ["LICENSE", "README.md", "mod.ts", "jsr.json"]
+  }
+}
