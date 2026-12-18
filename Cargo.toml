@@ -1,0 +1,16 @@
+[package]
+name = "facial-geometry-math"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Zero-dependency MediaPipe 478-landmark 3D facial anthropometry formulas: head-roll normalization, canthal tilt, 1.618 golden ratio harmony, facial thirds, FWHR, and face shape classification."
+homepage = "https://facescanlab.com"
+repository = "https://github.com/ShuanggeAI/facescanlab-478-landmark-formulas"
+readme = "README.md"
+keywords = ["mediapipe", "facial-landmarks", "anthropometry", "golden-ratio", "computer-vision"]
+categories = ["mathematics", "computer-vision", "science"]
+include = ["Cargo.toml", "facial_geometry_math.rs", "LICENSE", "README.md"]
+
+[lib]
+name = "facial_geometry_math"
+path = "facial_geometry_math.rs"
