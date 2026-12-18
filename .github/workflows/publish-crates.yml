@@ -1,0 +1,45 @@
+name: Rust Test & Publish crates.io
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_mode:
+        description: "none, token, or oidc"
+        required: false
+        default: "none"
+
+jobs:
+  test-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test
+      - run: cargo publish --dry-run
+
+  publish-token:
+    needs: test-rust
+    if: ${{ inputs.publish_mode == 'token' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: cargo publish
+
+  publish-oidc:
+    needs: test-rust
+    if: ${{ inputs.publish_mode == 'oidc' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+      - env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish
