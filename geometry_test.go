@@ -45,7 +45,7 @@ func TestFWHRAndFaceShape(t *testing.T) {
 		FaceLength:     185,
 		ForeheadWidth:  132,
 		CheekboneWidth: 140,
-		JawWidth:       112,
+		JawWidth:       120,
 	})
 	if shape != "oval" {
 		t.Fatalf("expected oval, got %s", shape)
